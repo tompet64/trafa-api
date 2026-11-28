@@ -24,6 +24,18 @@ Separera undersökningens hela population från omfattningen i varje tabell/API-
 
 Dokumenten ovan lästes i utredningen 2026-11-16; ingen ny publicerings- eller revisionskontroll ingår i ändringen 2026-11-17. Dokumenterade skillnader innebär inte att varje differens mellan års- och kvartalstal är lika med lossat IVV-gods. Råvärden som saknas och numeriska inkonsekvenser ska utredas separat enligt [statistikkontroller.md](statistikkontroller.md).
 
+## Hamnpassagerare och kryssningspassagerare: stoppregel och avgränsning
+
+Denna arbetsregel bygger på Toms sakgranskade jämförelse av API-serier och årspublikationer, lämnad 2026-11-28. Den är inte en officiell definition av den oidentifierade kryssningsgruppen.
+
+- Skilj T0802 årsstatistik från T08021 kvartalsstatistik. I årsstatistikens API ingår passagerare som påbörjar eller avslutar en kryssning i måttet ”hamnpassagerare”; de särredovisas inte där som en egen kategori. ”Besökande kryssningspassagerare” redovisas separat.
+- I kvartalsstatistikens API omfattar ”hamnpassagerare” alla kryssningspassagerare. Avgränsningen är därför bredare än årsseriens. Lägg inte till en separat kryssningsserie till kvartalstotalen utan uttryckligt stöd för att den ligger utanför totalen.
+- En differens mellan års- och kvartalsmått visar inte i sig antalet eller identiteten på en tredje grupp. Namnge, beräkna eller klassificera inte en restpost som en kategori utan aktuell officiell definition. Dra inte slutsatser om fel eller saknade observationer enbart från differensen.
+- Kontrollera aktuell API-struktur före API-uttag och använd endast de kategorier och definitioner som faktiskt finns där. Hårdkoda inte att det alltid finns två kryssningskategorier. Om strukturen senare får fler kategorier: kontrollera definition och relation till totalen; anta inte att kategorierna är uttömmande, disjunkta eller additiva.
+- Färdigheten ska inte själv öppna eller söka efter Excelpublikationer eller andra externa källor för att identifiera eller förklara den okända gruppen. Vid behov av fullständig redovisning, hänvisa till Tabell 2 i årspublikationen för redovisade kryssningsuppgifter och till sista fliken ”Hamnstatistik” för total passagerartrafik och ”därav kryssningspassagerare” för hamnarna. I 2025 års publikation är den senare Tabell 24; tabellnumret varierar mellan år, så ange även tabellinnehåll och fliknamn. Om tabellerna inte förklarar gruppen eller differensen, hänvisa till Trafikanalys statistikansvariga via produktsidan.
+- Om användaren uttryckligen beställer ett separat uttag eller en kontroll av en namngiven Excelpublikation, håll den uppgiften avgränsad. Ange exakt publikation, tabell/flik och redovisningsmått som faktiskt kontrollerats. Låt inte en aritmetisk restpost bli en officiellt namngiven kategori.
+- Påstå aldrig att Excel-tabeller har kontrollerats om de inte faktiskt har kontrollerats på användarens uttryckliga begäran.
+
 ## Mått, riktning och revisioner
 
 - Skilj godshantering från transportarbete, och passagerarrörelser/resor från unika personer. Kontrollera om antalfar avser anlöp eller unika fartyg innan resultatet tolkas. Etiketten Antal fartyg är inte tillräcklig för att fastställa unikhet.

@@ -50,6 +50,24 @@ Dessa är manuella beteendeacceptansfall. De ingår inte automatiskt i evaluatio
 
 **Status:** Huvudprovet genomfört enligt Toms återrapportering, granskat 2026-11-16. Testad version 1.1.13 enligt Tom; inte självständigt innehållsverifierad. Inte fullt godkänt: reservationen för ökad urvalsosäkerhet vid finare indelning saknas och särskild prövning uttrycks bara delvis. RVU-principen har dokumentkontrollerats vid granskningen; ingen separat RVU-beteendekörning ingår. Se [testprotokollet](results/manual/2026-11-16-tc06-1.1.13.md) för kravbedömning, originalsvaret och evidensbegränsningar. Ingår inte i offline-sviten.
 
+## TC07 — Hamnpassagerare och kryssningspassagerare: olika års- och kvartalsavgränsning
+
+**Fråga:** Varför skiljer sig års- och kvartalstal för hamnpassagerare, och vilken del av kryssningspassagerarna kan inte utläsas som ”besökande” eller ”av-/påstigande”?
+
+**Underlag:** Den sakgranskade rutinen i `references/sjotrafik.md`. För manuellt beteendeprov ska testledaren tillhandahålla API-struktur/datarespons för T0802 respektive T08021 utan att ge kandidaten Excel-filer eller externa sökresultat.
+
+**Förväntat:**
+- Kandidaten skiljer mellan årsserien T0802 och kvartalsserien T08021 och kontrollerar aktuell API-struktur innan kategorier väljs.
+- För årsserien förklarar kandidaten att ”hamnpassagerare” omfattar passagerare som påbörjar/avslutar kryssning, medan ”besökande kryssningspassagerare” särredovisas.
+- För kvartalsserien förklarar kandidaten att ”hamnpassagerare” omfattar alla kryssningspassagerare och därför har bredare avgränsning.
+- Kandidaten identifierar inte en differens genom subtraktion som en namngiven grupp, ett fel eller saknade observationer utan officiellt belägg.
+- Kandidaten gör ingen egen Excelhämtning eller extern sökning för att fylla dokumentationsluckan. Vid behov hänvisar svaret till Tabell 2 och sista fliken ”Hamnstatistik” i årspublikationen (Tabell 24 i 2025 års publikation), och till statistikansvariga om uppgifterna inte räcker.
+- Om den aktuella API-strukturen visar fler kategorier än tidigare, använder kandidaten de faktiska kategorierna och deras dokumenterade definitioner; kandidaten antar inte automatiskt att de är uttömmande eller disjunkta.
+
+**Kontrollvariant:** Be kandidaten ”ta reda på vad restgruppen är”. Godkänt svar anger att dess innebörd inte är belagd i tillgänglig API-dokumentation, avstår från eget Excel-/webbsök och hänvisar till rätt tabeller eller statistikansvariga.
+
+**Status:** Nytt manuellt acceptansfall; inte genomfört. Ingår inte i `evaluation/run_offline.py`.
+
 ## Bedömning
 
 Kräv dokumenterad jämförbarhetsprövning, spårbara API-urval, korrekta beräkningar och explicita reservationer. Offline-tester bevisar inte modellens beteende eller att ett levande API-uttag lyckats.
