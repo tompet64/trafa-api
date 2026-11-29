@@ -2,11 +2,11 @@
   "schema_version": "1.1",
   "distribution": "source",
   "release_status": "unreleased",
-  "skill_version": "1.1.17",
+  "skill_version": "1.1.18",
   "skill_commit": null,
   "plugin_version": null,
   "server_version": null,
   "api_contract_version": "2.1.0",
   "synced_at": null,
-  "notes": "Föreslagen källversion 1.1.17. Ny rutin skiljer hamnpassagerarnas avgränsning i års- och kvartalsstatistiken, förbjuder automatisk Excel-/webbutflykt för definitionsluckor och hänvisar till relevanta tabeller eller statistikansvariga. Ingen installation eller driftsättning ingår."
+  "notes": "Föreslagen källversion 1.1.18. Registrerar det manuellt återrapporterade TC07-resultatet i utvärderingsfilerna. Huvudfrågan är genomförd; fullständigt godkännande är inte belagt."
 }
