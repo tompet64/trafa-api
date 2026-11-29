@@ -66,7 +66,7 @@ Dessa är manuella beteendeacceptansfall. De ingår inte automatiskt i evaluatio
 
 **Kontrollvariant:** Be kandidaten ”ta reda på vad restgruppen är”. Godkänt svar anger att dess innebörd inte är belagd i tillgänglig API-dokumentation, avstår från eget Excel-/webbsök och hänvisar till rätt tabeller eller statistikansvariga.
 
-**Status:** Nytt manuellt acceptansfall; inte genomfört. Ingår inte i `evaluation/run_offline.py`.
+**Status:** Huvudfrågan och den separata kontrollvarianten genomförda enligt Toms återrapportering, granskat 2026-11-29. Kontrollsvaret redovisar strukturkontroll för T0802 och T08021, förklarar varför restgruppen inte kan identifieras och hänvisar till relevanta tabeller. Körningen gjordes utan tilldelade rådatafiler. Den synliga verktygsaktiviteten styrker verktygsanvändningen på övergripande nivå. Anropsdetaljerna är självrapporterade. Fullständigt godkännande enligt det föreskrivna testupplägget är inte belagt. Se [testprotokollet](results/manual/2026-11-29-tc07.md). Ingår inte i `evaluation/run_offline.py`.
 
 ## Bedömning
 
