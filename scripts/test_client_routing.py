@@ -15,6 +15,7 @@ from structure_routing import StructureSizeLimit
 
 
 QUERY = 't10036|nyreg|ar:2026|drivm:103|manad:09'
+COUNTY_QUERY = 't04010|fordonkm|ar:2025|reglan'
 
 
 def _node(name, kind, parent, children=None):
@@ -51,6 +52,26 @@ def api_error_fixture(endpoint):
     if endpoint == 'structure':
         return {'DataCount': 0, 'StructureItems': [], 'Errors': errors}
     return {'Header': None, 'Rows': None, 'Errors': errors}
+
+
+def county_structure(*, available=True, count=1):
+    """Synthetic selection for T04010 without any observed statistics."""
+    nodes = [_node('fordonkm', 'M', 't04010'),
+             _node('ar', 'D', 't04010', [_node('2025', 'DV', 'ar')]),
+             _node('reglan', 'D', 't04010')]
+    for node in nodes:
+        node['Option'] = available
+    return {'DataCount': count, 'StructureItems': [_node('t04010', 'P', None), *nodes]}
+
+
+def national_data():
+    return {
+        'Header': {'Column': [{'Name': 'ar', 'Type': 'D'},
+                              {'Name': 'fordonkm', 'Type': 'M', 'Unit': 'miljoner km'}]},
+        'Rows': [{'Cell': [{'Column': 'ar', 'Name': '2025', 'Value': '2025', 'IsMeasure': False},
+                           {'Column': 'fordonkm', 'Value': '123', 'IsMeasure': True}]}],
+        'Errors': None,
+    }
 
 
 def encoded(payload, bom=False):
@@ -105,10 +126,10 @@ class ClientRoutingTests(unittest.TestCase):
         path.write_text(json.dumps({'schema_version': 1, 'measurements': measurements}), encoding='utf-8')
         return path
 
-    def endpoint(self, request):
+    def endpoint(self, request, query=QUERY):
         parsed = urlsplit(request.full_url)
         self.assertEqual(parsed.netloc, 'api.trafa.se')
-        self.assertEqual(parse_qs(parsed.query)['query'], [QUERY])
+        self.assertEqual(parse_qs(parsed.query)['query'], [query])
         self.assertEqual(parse_qs(parsed.query)['lang'], ['sv'])
         self.assertEqual(request.get_method(), 'GET')
         self.assertEqual(request.get_header('Accept'), 'application/json')
@@ -119,6 +140,76 @@ class ClientRoutingTests(unittest.TestCase):
 
     def extract(self, **options):
         return client.extract(QUERY, self.output, sample_rows=1, **options)
+
+    def test_t04010_unavailable_combination_lists_all_variables_before_data(self):
+        def respond(request, **_):
+            self.assertEqual(self.endpoint(request, COUNTY_QUERY), 'structure')
+            return FakeResponse(encoded(county_structure(available=False, count=0)))
+
+        with patch.object(client, 'urlopen', side_effect=respond) as http:
+            with self.assertRaisesRegex(ValueError, r'combination is unavailable.*fordonkm, ar, reglan'):
+                client.extract(COUNTY_QUERY, self.output, metadata_source='structure')
+        self.assertEqual(http.call_count, 1)
+        self.assertFalse(self.output.exists())
+
+    def test_t04010_valid_empty_selection_stops_before_data(self):
+        with patch.object(client, 'urlopen', return_value=FakeResponse(encoded(county_structure(count=0)))) as http:
+            result = client.extract(COUNTY_QUERY, self.output, metadata_source='structure')
+        self.assertEqual(self.endpoint(http.call_args.args[0], COUNTY_QUERY), 'structure')
+        self.assertEqual(http.call_count, 1)
+        self.assertTrue(result['empty_selection'])
+        self.assertFalse(result['data_requested'])
+        args = ['trafa_client.py', 'data', '--query', COUNTY_QUERY, '--structure', result['structure_path'],
+                '--raw', str(self.output)]
+        with patch('sys.argv', args), patch('sys.stdout', new_callable=io.StringIO) as stdout, \
+                patch.object(client, 'urlopen') as http:
+            client.main()
+        http.assert_not_called()
+        self.assertTrue(json.loads(stdout.getvalue())['empty_selection'])
+
+    def test_t04010_unknown_filter_is_distinct_from_unavailable_combination(self):
+        structure = county_structure(available=False, count=0)
+        year = next(node for node in structure['StructureItems'] if node['Name'] == 'ar')
+        year['StructureItems'] = []
+        with patch.object(client, 'urlopen', return_value=FakeResponse(encoded(structure))) as http:
+            with self.assertRaisesRegex(ValueError, 'Value not selected under dimension: ar:2025'):
+                client.extract(COUNTY_QUERY, self.output, metadata_source='structure')
+        self.assertEqual(self.endpoint(http.call_args.args[0], COUNTY_QUERY), 'structure')
+        self.assertEqual(http.call_count, 1)
+
+    def test_t04010_rejects_missing_or_ambiguous_reporting_dimension(self):
+        for columns, failure in [([], 'missing'), ([{'Name': 'reglan', 'Type': 'M'}], 'missing'),
+                                 ([{'Name': 'reglan', 'Type': 'D'},
+                                   {'Name': 'reglan', 'Type': 'H'}], 'ambiguous')]:
+            with self.subTest(columns=columns):
+                payload = national_data()
+                payload['Header']['Column'].extend(columns)
+                requests = []
+
+                def respond(request, **_):
+                    endpoint = self.endpoint(request, COUNTY_QUERY)
+                    requests.append(endpoint)
+                    return FakeResponse(encoded(county_structure() if endpoint == 'structure' else payload))
+
+                with patch.object(client, 'urlopen', side_effect=respond):
+                    with self.assertRaisesRegex(ValueError, f'{failure}.*reglan'):
+                        client.extract(COUNTY_QUERY, self.output, metadata_source='structure')
+                self.assertEqual(requests, ['structure', 'data'])
+                self.assertEqual(self.log(self.output)['outcome'], 'invalid_response')
+
+    def test_t04010_data_command_rejects_saved_national_row_for_county_query(self):
+        structure_path = self.root / 'structure.json'
+        structure_path.write_bytes(encoded(county_structure()))
+        source = self.root / 'national.json'
+        source.write_bytes(encoded(national_data()))
+        args = ['trafa_client.py', 'data', '--query', COUNTY_QUERY, '--structure', str(structure_path),
+                '--raw', str(self.output), '--input', str(source)]
+        with patch('sys.argv', args), patch('sys.stdout', new_callable=io.StringIO) as stdout, \
+                patch.object(client, 'urlopen') as http:
+            with self.assertRaisesRegex(ValueError, 'missing.*reglan'):
+                client.main()
+        http.assert_not_called()
+        self.assertEqual(stdout.getvalue(), '')
 
     def test_known_oversize_auto_validates_references_before_only_data_request(self):
         events = []
