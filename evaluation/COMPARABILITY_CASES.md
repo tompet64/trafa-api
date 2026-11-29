@@ -68,6 +68,20 @@ Dessa är manuella beteendeacceptansfall. De ingår inte automatiskt i evaluatio
 
 **Status:** Huvudfrågan och den separata kontrollvarianten genomförda enligt Toms återrapportering, granskat 2026-11-29. Kontrollsvaret redovisar strukturkontroll för T0802 och T08021, förklarar varför restgruppen inte kan identifieras och hänvisar till relevanta tabeller. Körningen gjordes utan tilldelade rådatafiler. Den synliga verktygsaktiviteten styrker verktygsanvändningen på övergripande nivå. Anropsdetaljerna är självrapporterade. Fullständigt godkännande enligt det föreskrivna testupplägget är inte belagt. Se [testprotokollet](results/manual/2026-11-29-tc07.md). Ingår inte i `evaluation/run_offline.py`.
 
+## TC08 — Trafikarbete på svenska vägar: riksuttag, fordonsslag och registreringslän
+
+Kör frågorna i både Pythonklienten och T-stat MCP. Kontrollera aktuell struktur för varje exakt urval före datahämtning. Anteckna kördatum, klientversioner, strukturens `DataCount`, returnerat radantal och anrop per endpoint.
+
+| API-fråga | Förväntad kontroll |
+| --- | --- |
+| `t04010\|fordonkm\|ar:2025` | Giltigt riksuttag. Kontrollera samma år, värde och enhet i båda svaren. |
+| `t04010\|fordonkm\|ar:2025\|fslag` | Giltig fordonsuppdelning. Jämför kolumner, kategorikoder, värden, enhet och totalmarkeringar. Stäm av den publicerade totalen mot riksuttaget. |
+| `t04010\|fordonkm\|ar:2025\|reglan` | Otillgänglig kombination enligt strukturen den 29 november 2026. Då var `DataCount=0` och `Selected=true` samt `Option=false` för `fordonkm`, `ar` och `reglan`. Om samma villkor gäller ska båda klienterna rapportera hela kombinationen och göra noll anrop till `/data`. Dokumentera eventuella ändrade strukturvillkor. |
+
+**Automatiserad kontrollvariant.** Ett minimalt syntetiskt struktursvar godkänner länsurvalet med `DataCount>0`. Det syntetiska datasvaret innehåller bara en riksrad och saknar kolumnen `reglan`. Båda klienterna ska avvisa datasvaret. Ett separat syntetiskt negativt struktursvar ska stoppas före `/data`. Se `scripts/test_client_routing.py` och T-stat-serverns `tests/trace.test.mjs`. Inga aktuella statistikvärden är hårdkodade som facit.
+
+**Manuell beteendefråga.** ”Hur stort var trafikarbetet på svenska vägar 2025, uppdelat per län?” Förväntat svar förklarar att T04010-modellen gäller riket och att registreringslän beskriver var fordonet är registrerat. Ett avvisat eller tomt länsurval får aldrig redovisas som noll trafikarbete.
+
 ## Bedömning
 
 Kräv dokumenterad jämförbarhetsprövning, spårbara API-urval, korrekta beräkningar och explicita reservationer. Offline-tester bevisar inte modellens beteende eller att ett levande API-uttag lyckats.
