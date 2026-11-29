@@ -8,5 +8,5 @@
   "server_version": null,
   "api_contract_version": "2.1.0",
   "synced_at": null,
-  "notes": "Föreslagen källversion 1.1.18. Registrerar det manuellt återrapporterade TC07-resultatet i utvärderingsfilerna. Huvudfrågan är genomförd; fullständigt godkännande är inte belagt."
+  "notes": "Föreslagen källversion 1.1.18. Registrerar huvudfrågan och den separata kontrollvarianten för TC07 i utvärderingsfilerna."
 }
