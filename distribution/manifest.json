@@ -2,11 +2,11 @@
   "schema_version": "1.1",
   "distribution": "source",
   "release_status": "unreleased",
-  "skill_version": "1.1.19",
+  "skill_version": "1.1.20",
   "skill_commit": null,
   "plugin_version": null,
   "server_version": null,
   "api_contract_version": "2.1.0",
   "synced_at": null,
-  "notes": "Föreslagen källversion 1.1.19. Validerar redovisningsdimensioner i Pythonklientens datasvar, förtydligar otillgängliga kombinationer och lägger till jämförbarhetsfallet TC08 för Trafikarbete."
+  "notes": "Föreslagen källversion 1.1.20. Validerar redovisningsdimensioner i Pythonklientens datasvar, förtydligar otillgängliga kombinationer och lägger till jämförbarhetsfallet TC08 för Trafikarbete."
 }
