@@ -141,6 +141,88 @@ class ClientRoutingTests(unittest.TestCase):
     def extract(self, **options):
         return client.extract(QUERY, self.output, sample_rows=1, **options)
 
+    def test_rejects_contradictory_filter_codes_in_data_rows(self):
+        for dimension, requested, returned, label, is_total in (
+                ('manad', '09', '08', 'augusti', False),
+                ('drivm', '103', '101', 'Bensin', False),
+                ('manad', '09', '08', 'augusti', True)):
+            with self.subTest(dimension=dimension, is_total=is_total):
+                data = data_fixture()
+                row = data['Rows'][0]
+                row['IsTotal'] = is_total
+                cell = next(c for c in row['Cell'] if c['Column'] == dimension)
+                cell.update(Name=returned, Value=label)
+
+                def respond(request, **_):
+                    payload = structure_fixture() if self.endpoint(request) == 'structure' else data
+                    return FakeResponse(encoded(payload))
+
+                with patch.object(client, 'urlopen', side_effect=respond) as http:
+                    with self.assertRaisesRegex(ValueError, f'{dimension}.*{returned}.*{requested}'):
+                        self.extract()
+                self.assertEqual(http.call_count, 2)
+                self.assertEqual(self.log(self.output)['outcome'], 'invalid_response')
+
+    def test_saved_data_rejects_contradictory_filter_code(self):
+        data = data_fixture()
+        next(c for c in data['Rows'][0]['Cell'] if c['Column'] == 'manad').update(
+            Name='08', Value='augusti')
+        source, structure = self.root / 'data.json', self.root / 'structure.json'
+        client.save(source, data)
+        client.save(structure, structure_fixture())
+        with patch('sys.argv', ['trafa_client.py', 'data', '--query', QUERY,
+                               '--raw', str(self.output), '--input', str(source),
+                               '--structure', str(structure)]):
+            with self.assertRaisesRegex(ValueError, 'manad.*08.*09'):
+                client.main()
+
+    def test_filter_validation_preserves_totals_partial_coverage_and_empty_data(self):
+        structure = structure_fixture()
+        year = next(n for n in structure['StructureItems'] if n['Name'] == 'ar')
+        year['StructureItems'].append(_node('2025', 'DV', 'ar'))
+        fuel = next(n for n in structure['StructureItems'] if n['Name'] == 'drivm')
+        fuel['StructureItems'] = [_node('t1', 'DV', 'drivm')]
+        data = data_fixture()
+        row = data['Rows'][0]
+        row['IsTotal'] = True
+        next(c for c in row['Cell'] if c['Column'] == 'drivm').update(Name='t1', Value='Totalt')
+        data['Header']['Column'][0]['Filters'] = ['2026', '2025']
+        fuel_column = next(c for c in data['Header']['Column'] if c['Name'] == 'drivm')
+        for fuel_filter in ('t1', None):
+            fuel_column['Filters'] = [fuel_filter] if fuel_filter else None
+            query = f't10036|nyreg|ar:2026,2025|drivm{":t1" if fuel_filter else ""}|manad:09'
+            for rows in ([row], []):
+                with self.subTest(fuel_filter=fuel_filter, row_count=len(rows)):
+                    def respond(request, **_):
+                        payload = structure if self.endpoint(request, query) == 'structure' else {**data, 'Rows': rows}
+                        return FakeResponse(encoded(payload))
+
+                    with patch.object(client, 'urlopen', side_effect=respond):
+                        result = client.extract(query, self.output, sample_rows=1)
+                    self.assertEqual(result['row_count'], len(rows))
+                    if rows:
+                        self.assertTrue(result['row_sample'][0]['is_total'])
+                        self.assertEqual(result['row_sample'][0]['dimensions']['drivm']['code'], 't1')
+
+    def test_dynamic_filter_exempts_only_its_own_dimension(self):
+        structure = structure_fixture()
+        month = next(n for n in structure['StructureItems'] if n['Name'] == 'manad')
+        month['StructureItems'] = [_node('forra', 'F', 'manad')]
+        data = data_fixture()
+        data['Header']['Column'][2]['Filters'] = ['forra']
+        query = QUERY.replace('manad:09', 'manad:forra')
+
+        def respond(request, **_):
+            payload = structure if self.endpoint(request, query) == 'structure' else data
+            return FakeResponse(encoded(payload))
+
+        with patch.object(client, 'urlopen', side_effect=respond):
+            self.assertEqual(client.extract(query, self.output)['row_count'], 1)
+            next(c for c in data['Rows'][0]['Cell'] if c['Column'] == 'drivm').update(
+                Name='101', Value='Bensin')
+            with self.assertRaisesRegex(ValueError, 'drivm.*101.*103'):
+                client.extract(query, self.output)
+
     def test_t04010_unavailable_combination_lists_all_variables_before_data(self):
         def respond(request, **_):
             self.assertEqual(self.endpoint(request, COUNTY_QUERY), 'structure')

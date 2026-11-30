@@ -91,7 +91,7 @@ def _read_body(response, max_chars=None):
 
 
 def fetch(endpoint, query, path, lang='sv', *, max_chars=None, contract=None,
-          reporting_dimensions=()):
+          reporting_dimensions=(), filters=None):
     """Save full JSON and provenance; a configured structure budget is optional."""
     contract = contract or APIContract()
     request = contract.request(endpoint, query, lang)
@@ -170,6 +170,7 @@ def fetch(endpoint, query, path, lang='sv', *, max_chars=None, contract=None,
         raise
     try:
         validate_reporting_dimensions(payload, reporting_dimensions)
+        validate_filter_values(payload, filters)
     except ValueError as exc:
         record.update(outcome='invalid_response', error=str(exc))
         save(str(path)+'.request.json', record)
@@ -187,7 +188,7 @@ def validate_selection(payload, query):
     products = [x for x in flat if x.get('Type')=='P' and x.get('Selected') is True]
     if len(products)!=1 or products[0].get('Name')!=parts[0]:
         raise ValueError('Exact query product is not selected in structure')
-    measures, seen = [], set()
+    measures, seen, filters = [], set(), {}
     unconfirmed, unavailable = [], []
     for token in parts[1:]:
         name, sep, codes = token.partition(':')
@@ -216,6 +217,7 @@ def validate_selection(payload, query):
             selected_codes = codes.split(',')
             if not all(selected_codes) or len(set(selected_codes)) != len(selected_codes):
                 raise ValueError('Empty or repeated filter value: '+token)
+            dynamic = False
             for code in selected_codes:
                 values = [x for x in flat if x.get('Name')==code and x.get('ParentName')==name
                           and x.get('Type') in {'DV','F'}]
@@ -223,6 +225,11 @@ def validate_selection(payload, query):
                     raise ValueError('Value not selected under dimension: '+token)
                 if node.get('Option') is not False and values[0].get('Option') is not True:
                     raise ValueError('Value availability is not confirmed: '+token)
+                if values[0].get('Type') == 'F':
+                    dynamic = True
+            # A dynamic filter can resolve to additional codes in this dimension.
+            if not dynamic:
+                filters[name] = selected_codes
     if not measures: raise ValueError('No selected measure in query')
     if len(unavailable) > 1:
         raise ValueError('The requested combination is unavailable in the API structure. '
@@ -233,7 +240,7 @@ def validate_selection(payload, query):
                    and x.get('Selected') is True and x.get('Option') is False]
     if unavailable: raise ValueError('Selected entities not available: '+repr(unavailable))
     return {'product':products[0]['Name'],'measures':measures,'DataCount':payload.get('DataCount'),
-            'validation_source':'structure'}
+            'validation_source':'structure','filters':filters}
 
 
 def structure_summary(payload, names=None, with_values=False):
@@ -284,6 +291,21 @@ def validate_reporting_dimensions(payload, dimensions):
         if len(matches) != 1:
             problem = 'missing' if not matches else 'ambiguous'
             raise ValueError(f'Requested reporting dimension is {problem} in the API response: {dimension}')
+
+
+def validate_filter_values(payload, filters):
+    if not filters:
+        return
+    for row in payload.get('Rows') or []:
+        for cell in row.get('Cell') or []:
+            dimension = cell.get('Column')
+            code = cell.get('Name')
+            if cell.get('IsMeasure') is not False or not code:
+                continue
+            requested = filters.get(dimension)
+            if requested is not None and code not in requested:
+                raise ValueError(f'API response contradicts filter {dimension}: '
+                                 f'returned {code!r}, requested {requested!r}')
 
 
 def data_summary(payload, sample_rows=0):
@@ -345,7 +367,8 @@ def extract(query, path, lang='sv', sample_rows=0, *, metadata_source='auto',
     if validation.get('DataCount') == 0:
         return empty_selection(validation, validation_path)
     payload = fetch('data', query, path, lang, contract=contract,
-                    reporting_dimensions=reporting_dimensions(query, validation['measures']))
+                    reporting_dimensions=reporting_dimensions(query, validation['measures']),
+                    filters=validation['filters'])
     result = data_summary(payload, sample_rows)
     result.update(selection=validation,data_requested=True,
                   structure_path=str(structure_path) if structure_path else None,
@@ -396,6 +419,7 @@ def main():
         if a.summary:save(a.summary,summary)
         print(json.dumps(summary,ensure_ascii=False,indent=2));return
     dimensions = ()
+    filters = None
     if a.endpoint=='data':
         if not a.query: ap.error('data needs --query')
         contract.request('data', a.query, a.lang)
@@ -429,21 +453,23 @@ def main():
             if a.summary: save(a.summary, summary)
             print(json.dumps(summary,ensure_ascii=False,indent=2));return
         dimensions = reporting_dimensions(a.query, validation['measures'])
+        filters = validation['filters']
     elif a.metadata_source == 'references':
         ap.error('Use metadata_lookup.py --validate-reference for references; structure returns actual API structure only')
     if a.input:
         payload = json.loads(a.input.read_text(), parse_constant=_reject_json_constant)
         contract.validate_response(a.endpoint, payload)
-        if dimensions:
+        if a.endpoint == 'data':
             require_no_api_errors(payload)
             validate_reporting_dimensions(payload, dimensions)
+            validate_filter_values(payload, filters)
     else:
         if a.endpoint == 'structure' and a.query and a.structure_max_chars is not None:
             plan_metadata(a.query, mode='structure', max_chars=a.structure_max_chars,
                           lang=a.lang, inventory_path=a.structure_inventory)
         payload = fetch(a.endpoint,a.query,a.raw,a.lang,
                         max_chars=a.structure_max_chars if a.endpoint=='structure' else None,
-                        contract=contract,reporting_dimensions=dimensions)
+                        contract=contract,reporting_dimensions=dimensions,filters=filters)
     summary = structure_summary(payload,a.names,a.values) if a.endpoint=='structure' else data_summary(payload,a.rows)
     if a.endpoint == 'data': summary.update(selection=validation,raw_path=str(a.input or a.raw))
     if a.summary: save(a.summary,summary)
