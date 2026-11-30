@@ -1,0 +1,282 @@
+{
+  "verified_on": "2026-11-30",
+  "products": {
+    "t0301": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/vagtrafik/utlandska-lastbilar/",
+      "verified_query": "t0301|ton|ar:2025|trnstr"
+    },
+    "t04010": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/vagtrafik/trafikarbete/",
+      "verified_query": "t04010|fordonkm|ar:2025|fslag"
+    },
+    "t04020": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/transportmonster/transportarbete/",
+      "verified_query": "t04020|gtrparb|ar:2025|trfslag"
+    },
+    "t04021": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/transportmonster/transportarbete/",
+      "verified_query": "t04021|ptrparb|ar:2025|trpsatt:t1"
+    },
+    "t04022": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/transportmonster/transportarbete/",
+      "verified_query": "t04022|gtrparb|ar:2025"
+    },
+    "t04023": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/transportmonster/transportarbete/",
+      "verified_query": "t04023|gtrparb|ar:2025"
+    },
+    "t04024": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/transportmonster/transportarbete/",
+      "verified_query": "t04024|ptrparb|ar:2025"
+    },
+    "t0501": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/luftfart2/luftfart/",
+      "verified_query": "t0501|antallfp|ar:2025"
+    },
+    "t06011": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/bantrafik/bantrafik/",
+      "verified_query": "t06011|km|ar:2025|ish|trafik",
+      "note": "Portaltabellen bekräftad mot Excel för banlängd. API:ets råvärde 150, visades som 150 km."
+    },
+    "t06012": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/bantrafik/bantrafik/",
+      "verified_query": "t06012|antald|ar:2025|trafik"
+    },
+    "t06013": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/bantrafik/bantrafik/",
+      "verified_query": "t06013|tagkm|ar:2025|trafik"
+    },
+    "t0602": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/bantrafik/bantrafikskador/",
+      "verified_query": "t0602|avlidna|ar:2025|handelsetyp|kon"
+    },
+    "t0603": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/bantrafik/jarnvagstransporter/",
+      "verified_query": "t0603|tagkm|ar:2025"
+    },
+    "t0604_rt_ar": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/bantrafik/punktlighet-pa-jarnvag/",
+      "verified_query": "t0604_rt_ar|rt5|ar:2025"
+    },
+    "t0604_rt_kv": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/bantrafik/punktlighet-pa-jarnvag/",
+      "verified_query": "t0604_rt_kv|rt5|ar:2026|kvartal:3"
+    },
+    "t0604_stm_ar": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/bantrafik/punktlighet-pa-jarnvag/",
+      "verified_query": "t0604_stm_ar|stm5|ar:2025"
+    },
+    "t0604_stm_kv": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/bantrafik/punktlighet-pa-jarnvag/",
+      "verified_query": "t0604_stm_kv|stm5|ar:2026|kvartal:3"
+    },
+    "t0701": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/brev-och-paketdistribution/postverksamhet/",
+      "verified_query": "t0701|antal|ar:2024|servicepkt"
+    },
+    "t0802": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/sjofart/sjotrafik/",
+      "verified_query": "t0802|godsvikt|ar:2025|typh:2|varah:01|varau:011|godsrikt"
+    },
+    "t08021": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/sjofart/sjotrafik/",
+      "verified_query": "t08021|godsvikt|ar:2025|kvartal"
+    },
+    "t0808": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/sjofart/fartyg/",
+      "verified_query": "t0808|antalfartyg|ar:2023,2024|regisfartyg"
+    },
+    "t08091": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/ovrig/sjofartsforetag/",
+      "verified_query": "t08091|netomsat|ar:2016|intakslag|sjofar"
+    },
+    "t08092": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/ovrig/sjofartsforetag/",
+      "verified_query": "t08092|netsat|ar:2016|land|sjofar"
+    },
+    "t0901": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/elektronisk-kommunikation/televerksamhet/",
+      "verified_query": "t0901|antalforpts|ar:2024"
+    },
+    "t10010": {
+      "status": "statistics_studio"
+    },
+    "t10011": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/vagtrafik/fordon/",
+      "verified_query": "t10011|nyregunder|ar:2025|dimpo"
+    },
+    "t10012": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/vagtrafik/fordon/",
+      "verified_query": "t10012|antalkorkort|ar:2025|korkort"
+    },
+    "t10013": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/vagtrafik/fordon/",
+      "verified_query": "t10013|nyregunder|ar:2025|dimpo"
+    },
+    "t10014": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/vagtrafik/fordon/",
+      "verified_query": "t10014|itrfslut|ar:2025"
+    },
+    "t10015": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/vagtrafik/fordon/",
+      "verified_query": "t10015|itrfslut|ar:2025"
+    },
+    "t10016": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/vagtrafik/fordon/",
+      "verified_query": "t10016|nyregunder|ar:2025|dimpo"
+    },
+    "t10017": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/vagtrafik/fordon/",
+      "verified_query": "t10017|itrfslut|ar:2025"
+    },
+    "t10018": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/vagtrafik/fordon/",
+      "verified_query": "t10018|itrfslut|ar:2025|agarkat"
+    },
+    "t10019": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/vagtrafik/fordon/",
+      "verified_query": "t10019|itrfslut|ar:2025"
+    },
+    "t10020": {
+      "status": "statistics_studio"
+    },
+    "t10021": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/vagtrafik/fordon/",
+      "verified_query": "t10021|itrfslut|ar:2025"
+    },
+    "t10023": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/vagtrafik/fordon/",
+      "verified_query": "t10023|itrfslut|ar:2025"
+    },
+    "t10026": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/vagtrafik/fordon/",
+      "verified_query": "t10026|itrfslut|ar:2023|reglan:01|drivmedel:103"
+    },
+    "t10029": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/vagtrafik/fordon/",
+      "verified_query": "t10029|itrfslut|ar:2025|ford1"
+    },
+    "t10030": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/vagtrafik/fordon/",
+      "verified_query": "t10030|nyreg|ar:2025|fslag"
+    },
+    "t10033": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/vagtrafik/fordon/",
+      "verified_query": "t10033|nyreg|ar:2026|manad:09"
+    },
+    "t10036": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/vagtrafik/fordon/",
+      "verified_query": "t10036|nyreg|ar:2026|drivm:103|manad:09"
+    },
+    "t10039": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/vagtrafik/fordon/",
+      "verified_query": "t10039|nyreg|ar:2026|manad:09|fslag1"
+    },
+    "t1004": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/vagtrafik/vagtrafikskador/",
+      "verified_query": "t1004|antpersd|ar:2025|kon"
+    },
+    "t10061": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/vagtrafik/lastbilstrafik/",
+      "verified_query": "t10061|godsm|godsmki|ar:2025|kortyp:1|riktningh:20|varugrupp:03"
+    },
+    "t10062": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/vagtrafik/lastbilstrafik/",
+      "verified_query": "t10062|godsm|godsmki|ar:2025|kvartal:4"
+    },
+    "t10091": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/vagtrafik/korstrackor/",
+      "verified_query": "t10091|mkorstr|ar:2025"
+    },
+    "t10092": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/vagtrafik/korstrackor/",
+      "verified_query": "t10092|mkorstr|ar:2025"
+    },
+    "t10093": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/vagtrafik/korstrackor/",
+      "verified_query": "t10093|mkorstr|ar:2025"
+    },
+    "t10094": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/vagtrafik/korstrackor/",
+      "verified_query": "t10094|mkorstr|ar:2025"
+    },
+    "t1101": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/transportmonster/RVU-Sverige/",
+      "verified_query": "t1101|antpers|antperski|ar:2025|hushtyp"
+    },
+    "t1102": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/transportmonster/varufloden/",
+      "verified_query": "t1102|vikt|viktki|ar:2025|avgank"
+    },
+    "t1201": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/kollektivtrafik/fardtjanst/",
+      "verified_query": "t1201|antpftillst|ar:2025|aldergrp2"
+    },
+    "t1202": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/kollektivtrafik/linjetrafik-pa-vag/",
+      "verified_query": "t1202|pastig|ar:2025"
+    },
+    "t1203": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/kollektivtrafik/kollektivtrafik/",
+      "verified_query": "t1203|pastig|ar:2025|finans:2|traslag"
+    },
+    "t1204": {
+      "status": "verified",
+      "product_page": "https://www.trafa.se/kollektivtrafik/linjetrafik-pa-vatten/",
+      "verified_query": "t1204|pastig|ar:2025"
+    }
+  }
+}

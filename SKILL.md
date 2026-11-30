@@ -22,7 +22,7 @@ Vid jämförelser av personresor, använd [resvanor.md](references/resvanor.md) 
 
 För etablerade begreppsdefinitioner: läs först färdighetens relevanta referensfil och använd dess dokumenterade källhänvisningar. Gör inte webbsökningar enbart för att återfinna eller citera en definition som redan är dokumenterad. Kontrollera en extern originalkälla endast om referensfilen saknar uppgiften, är otillräckligt källbelagd, är motsägelsefull, behöver aktualitetskontrolleras eller om användaren uttryckligen begär extern verifiering. Vid sådan kontroll: gör en riktad sökning på Trafikanalys officiella webbplats. Skilj uppgifter från sparade referenser från nyss verifierade webbkällor; påstå inte att en originalkälla har öppnats om så inte skett. För passagerar- och kryssningsmått i T0802/T08021 gäller dessutom den särskilda stoppregeln i `references/sjotrafik.md`: gör inte egna Excel- eller webbutflykter för att identifiera eller förklara kryssningsgrupper; hänvisa till de angivna tabellerna och statistikansvariga.
 
-Vid genomfört API-uttag, ange exakt API-query och, om endpoint och URL har verifierats, en klickbar direktlänk till samma datauttag. En statistikproduktsida kan vara kompletterande metodkälla men ersätter inte en direktlänk. Om länken inte kan verifieras, redovisa query och begränsningen utan att hitta på en URL.
+Vid genomfört API-uttag, visa alltid **API-söksträng** som kopierbar kod för varje uttag. Använd [references/statistikportalen.md](references/statistikportalen.md) för att länka till samma urval i Statistikportalen eller till det verifierade API-uttaget. Behåll den query och källadress som klienten eller MCP-servern faktiskt rapporterade som underlag.
 
 ## Använd MCP-verktygen i pluginen
 
